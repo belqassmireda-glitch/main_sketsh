@@ -376,3 +376,58 @@ section ul.list-group.list-group-flush li:hover {
   font-size: 1.2rem;
   text-shadow: 1px 1px 6px rgba(0,0,0,0.7);
 }
+/* Base card styling */
+.car-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Lift and shadow on hover */
+.car-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Card image darken effect */
+.car-card img.card-img-top {
+  transition: filter 0.4s ease;
+}
+
+.car-card:hover img.card-img-top {
+  filter: brightness(70%); /* darkens the image for cinematic feel */
+}
+
+/* Overlay text: hidden by default */
+.overlay-text {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.6); /* dark semi-transparent background */
+  color: #fff;
+  padding: 20px;
+  opacity: 0; /* hidden initially */
+  transform: translateY(30px); /* slide-up effect */
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  z-index: 2;
+}
+
+/* Reveal overlay on hover */
+.car-card:hover .overlay-text {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Keep text readable */
+.overlay-text h5,
+.overlay-text p,
+.overlay-text ul,
+.overlay-text a {
+  color: #fff;
+}
+
+/* Optional: subtle hover effect on buttons */
+.overlay-text a:hover {
+  opacity: 0.9;
+}
+
